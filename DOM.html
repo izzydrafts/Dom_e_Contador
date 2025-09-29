@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title> Manipulação do DOM + Contador</title>
+  <style>
+  
+  body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: blueviolet;
+      margin: 60px;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 25px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin: 6px 4px 0 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #0ea5a4;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0d9488;
+    }
+
+    #resultado {
+      margin-top: 10px;
+      min-height: 30px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border: 1px dashed #ccc;
+      border-radius: 6px;
+    }
+
+    #contador {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 10px;
+      padding: 10px;
+      text-align: center;
+      background-color: #e0f7f7;
+      border-radius: 6px;
+    }
+
+    .botoes-contador button {
+      background-color: #6366f1;
+    }
+
+    .botoes-contador button:hover {
+      background-color: #4f46e5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Manipulação do DOM + Contador</h1>
+
+    <label for="entrada">Digite uma mensagem:</label>
+    <input type="text" id="entrada" placeholder="Escreva algo...">
+    <button id="btnMostrar">Mostrar</button>
+    <button id="btnLimpar">Limpar</button>
+
+    <div id="resultado"></div>
+
+    <h2>Contador</h2>
+    <div id="contador">0</div>
+    <div class="botoes-contador">
+      <button id="btnIncrementar">+</button>
+      <button id="btnDecrementar">−</button>
+      <button id="btnZerar">Zerar</button>
+    </div>
+  </div>
+
+  <script>
+    
+    // Referência aos elementos
+    const entrada = document.getElementById('entrada');
+    const resultado = document.getElementById('resultado');
+    const btnMostrar = document.getElementById('btnMostrar');
+    const btnLimpar = document.getElementById('btnLimpar');
+
+    const contadorDisplay = document.getElementById('contador');
+    const btnIncrementar = document.getElementById('btnIncrementar');
+    const btnDecrementar = document.getElementById('btnDecrementar');
+    const btnZerar = document.getElementById('btnZerar');
+
+    let contador = 0;
+
+    // Funções de manipulação de texto
+    function mostrarTexto() {
+      const valor = entrada.value.trim();
+
+      if (valor !== '') {
+        const paragrafo = document.createElement('p');
+        paragrafo.textContent = 'Você digitou: ' + valor;
+        resultado.innerHTML = ''; // Limpa resultado anterior
+        resultado.appendChild(paragrafo);
+        entrada.value = ''; // Limpa campo de entrada
+        entrada.focus();    // Mantém o foco no campo
+      }
+    }
+
+    function limparTexto() {
+      resultado.innerHTML = '';
+      entrada.value = '';
+      entrada.focus();
+    }
+
+    // Funções do contador
+    function atualizarContador() {
+      contadorDisplay.textContent = contador;
+    }
+
+    function incrementar() {
+      contador++;
+      atualizarContador();
+    }
+
+    function decrementar() {
+      contador--;
+      atualizarContador();
+    }
+
+    function zerar() {
+      contador = 0;
+      atualizarContador();
+    }
+
+    // Eventos
+    btnMostrar.addEventListener('click', mostrarTexto);
+    btnLimpar.addEventListener('click', limparTexto);
+
+    btnIncrementar.addEventListener('click', incrementar);
+    btnDecrementar.addEventListener('click', decrementar);
+    btnZerar.addEventListener('click', zerar);
+
+    // Permitir enviar com Enter
+    entrada.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        mostrarTexto();
+      }
+    });
+  </script>
+
+</body>
+</html>
